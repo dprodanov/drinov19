@@ -1,0 +1,51 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A,T2AEXT]{fontenc}
+\usepackage[bulgarian, english]{babel}
+\usepackage{drinov19}
+\usepackage{booktabs}
+
+\title{Пакетъ \texttt{drinov19} (версия 1.0)\\\large Поддръжка на възрожденския (Дриновски) правопис въ \texttt{pdfLaTeX}}
+\date{2026/12/07}
+\author{Димитѫръ Продановъ}
+
+\begin{document}
+	\maketitle
+	
+	\section{Прѣдназначение}
+	Пакетътъ \texttt{drinov19} дефинира 8-битовата шрифтова кодировка \texttt{T2AEXT} (разширение на \texttt{T2A}), която добавя липсващитѣ въ съвременната Българска кирилица букви за българския правописъ отъ XIX векъ:
+	\begin{itemize}
+		\item Голѣмъ юсъ: \textbf{Ѫ, ѫ} (\texttt{U+046A}, \texttt{U+046B}) — слотове \texttt{'201} и \texttt{'241};
+		\item Йотуванъ голѣмъ юсъ: \textbf{Ѭ, ѭ} (\texttt{U+046C}, \texttt{U+046D}) — слотове \texttt{'211} и \texttt{'251};
+		\item Ять: \textbf{Ѣ, ѣ} (\texttt{U+0462}, \texttt{U+0463}) — слотове \texttt{'232} и \texttt{'272};
+		\item Десетично \textbf{І, і}, тета \textbf{Ѳ, ѳ} и ижица \textbf{Ѵ, ѵ} (наследени отъ кодиране \texttt{T2A}).
+	\end{itemize}
+	
+	Пакетътъ е основанъ на шрифта Tempora LGC Unicode на Андрей Крюковъ.
+	Пакетътъ работи с програма \texttt{pdflatex} и позволява смесване ан думи на кирилица с думи ни латиница — \selectlanguage{english}
+	Tempora LGC Unicode Bold, designed by Alexej Kryukov  
+	and released under GNU/GPL license. 
+	
+	\selectlanguage{bulgarian}
+	Авторът изказва благодарности на Gemini Hydrogen AI за техническата работа.   
+	
+	\section{Автоматична йотова лигатура \texttt{іѫ} $\rightarrow$ \texttt{ѭ}}
+	Подобно на латинската лигатура \texttt{fi}, съчетанията \texttt{іѫ} и \texttt{ІѪ} се свързватъ автоматично на ниво TFM метрики:
+	
+	\begin{center}
+		\begin{tabular}{lll}
+			\toprule
+			Входъ въ \texttt{.tex} & Резултатъ & Забѣлѣжка \\
+			\midrule
+			\texttt{сѫдъ, сѫді{}ѫ} & сѫдъ, сѫдіѫ & Автоматично \texttt{і+ѫ} $\rightarrow$ \texttt{ѭ} \\
+			\texttt{І{}Ѫгълъ} & ІѪгълъ & Автоматично \texttt{І+Ѫ} $\rightarrow$ \texttt{Ѭ} \\
+			\texttt{і\{\}ѫ} & і{}ѫ & Прекъсване на лигатурата \\
+			\texttt{вѣра, снѣгъ, пѣсень} & вѣра, снѣгъ, пѣсень & Редовенъ шрифтъ \\
+			\texttt{\textbf{Ѣ ѣ Ѫ ѫ Ѭ ѭ}} & Ѣ ѣ Ѫ ѫ Ѭ ѭ & Редовенъ \\
+			\texttt{\textbf{Ѣ ѣ Ѫ ѫ Ѭ ѭ}} & \textbf{Ѣ ѣ Ѫ ѫ Ѭ ѭ} & Получеръ (\texttt{bx/n}) \\
+			\texttt{\textit{Ѣ ѣ Ѫ ѫ Ѭ ѭ}} & \textit{Ѣ ѣ Ѫ ѫ Ѭ ѭ} & Курсивъ (\texttt{m/it}) \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+
+\end{document}

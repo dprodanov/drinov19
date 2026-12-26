@@ -1,0 +1,8 @@
+\ProvidesFile{t2aextcmtt.fd}[2026/12/08 T2AEXT Typewriter]
+\DeclareFontFamily{T2AEXT}{cmtt}{\hyphenchar\font\m@ne}
+\DeclareFontShape{T2AEXT}{cmtt}{m}{n}{<-> t2aext-tt-m-n}{}
+\DeclareFontShape{T2AEXT}{cmtt}{m}{it}{<-> t2aext-tt-m-it}{}
+\DeclareFontShape{T2AEXT}{cmtt}{m}{sl}{<-> ssub * cmtt/m/it}{}
+\DeclareFontShape{T2AEXT}{cmtt}{bx}{n}{<-> ssub * cmtt/m/n}{}
+\DeclareFontShape{T2AEXT}{cmtt}{b}{n}{<-> ssub * cmtt/m/n}{}
+\endinput

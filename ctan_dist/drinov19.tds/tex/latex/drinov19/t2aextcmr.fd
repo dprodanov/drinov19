@@ -1,0 +1,11 @@
+\ProvidesFile{t2aextcmr.fd}[2026/01/01 T2AEXT Tempora Roman]
+\DeclareFontFamily{T2AEXT}{cmr}{}
+\DeclareFontShape{T2AEXT}{cmr}{m}{n}{<-> t2aext-m-n}{}
+\DeclareFontShape{T2AEXT}{cmr}{bx}{n}{<-> t2aext-bx-n}{}
+\DeclareFontShape{T2AEXT}{cmr}{b}{n}{<-> ssub * cmr/bx/n}{}
+\DeclareFontShape{T2AEXT}{cmr}{m}{it}{<-> t2aext-m-it}{}
+\DeclareFontShape{T2AEXT}{cmr}{m}{sl}{<-> ssub * cmr/m/it}{}
+\DeclareFontShape{T2AEXT}{cmr}{bx}{it}{<-> t2aext-bx-it}{}
+\DeclareFontShape{T2AEXT}{cmr}{bx}{sl}{<-> ssub * cmr/bx/it}{}
+\DeclareFontShape{T2AEXT}{cmr}{b}{it}{<-> ssub * cmr/bx/it}{}
+\endinput

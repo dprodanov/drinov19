@@ -1,0 +1,66 @@
+﻿\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{drinov19}[2026/12/07 v1.0 19th-century Bulgarian (Drinov) orthography for pdfLaTeX]
+
+\RequirePackage[T2A,T2AEXT]{fontenc}
+
+% Direct character-slot bindings in T2AEXT (enables automatic i+Ñ« -> Ñ­ and I+Ñª -> Ñ¬ ligatures)
+\DeclareTextSymbol{\cyrii}{T2AEXT}{'151}
+\DeclareTextSymbol{\CYRII}{T2AEXT}{'111}
+\DeclareTextSymbol{\cyrbyus}{T2AEXT}{'241}
+\DeclareTextSymbol{\CYRBYUS}{T2AEXT}{'201}
+\DeclareTextSymbol{\cyribyus}{T2AEXT}{'251}
+\DeclareTextSymbol{\CYRIBYUS}{T2AEXT}{'211}
+\DeclareTextSymbol{\cyryat}{T2AEXT}{'272}
+\DeclareTextSymbol{\CYRYAT}{T2AEXT}{'232}
+
+% Fita (Ñ²/Ñ³) and Izhitsa (Ñ´/Ñµ) in T2A/T2AEXT slots '220/'260 and '223/'263
+\DeclareTextSymbol{\CYRFITA}{T2AEXT}{'220}
+\DeclareTextSymbol{\cyrfita}{T2AEXT}{'260}
+\DeclareTextSymbol{\CYRIZH}{T2AEXT}{'223}
+\DeclareTextSymbol{\cyrizh}{T2AEXT}{'263}
+
+% Safe fallbacks if babel or sectioning temporarily evaluates under T2A
+\DeclareTextCommandDefault{\CYRYAT}{{\fontencoding{T2AEXT}\selectfont\char'232}}
+\DeclareTextCommandDefault{\cyryat}{{\fontencoding{T2AEXT}\selectfont\char'272}}
+\DeclareTextCommandDefault{\CYRBYUS}{{\fontencoding{T2AEXT}\selectfont\char'201}}
+\DeclareTextCommandDefault{\cyrbyus}{{\fontencoding{T2AEXT}\selectfont\char'241}}
+\DeclareTextCommandDefault{\CYRIBYUS}{{\fontencoding{T2AEXT}\selectfont\char'211}}
+\DeclareTextCommandDefault{\cyribyus}{{\fontencoding{T2AEXT}\selectfont\char'251}}
+\DeclareTextCommandDefault{\CYRFITA}{{\fontencoding{T2AEXT}\selectfont\char'220}}
+\DeclareTextCommandDefault{\cyrfita}{{\fontencoding{T2AEXT}\selectfont\char'260}}
+\DeclareTextCommandDefault{\CYRIZH}{{\fontencoding{T2AEXT}\selectfont\char'223}}
+\DeclareTextCommandDefault{\cyrizh}{{\fontencoding{T2AEXT}\selectfont\char'263}}
+
+% UTF-8 mappings for Fita and Izhitsa (Yat and Big Yus are already in t2aextenc.def)
+\DeclareUnicodeCharacter{0472}{\CYRFITA}
+\DeclareUnicodeCharacter{0473}{\cyrfita}
+\DeclareUnicodeCharacter{0474}{\CYRIZH}
+\DeclareUnicodeCharacter{0475}{\cyrizh}
+
+% ToUnicode mappings so PDF copy/paste preserves U+0462..U+0475
+\IfFileExists{glyphtounicode.tex}{%
+	\input{glyphtounicode.tex}%
+	\pdfgentounicode=1
+	\pdfglyphtounicode{uni046A}{046A}%
+	\pdfglyphtounicode{uni046B}{046B}%
+	\pdfglyphtounicode{uni046C}{046C}%
+	\pdfglyphtounicode{uni046D}{046D}%
+	\pdfglyphtounicode{afii10146}{0462}%
+	\pdfglyphtounicode{afii10194}{0463}%
+        \pdfglyphtounicode{uni0462}{0462}%
+        \pdfglyphtounicode{uni0463}{0463}%
+        \pdfglyphtounicode{uni0472}{0472}%
+        \pdfglyphtounicode{uni0473}{0473}%
+        \pdfglyphtounicode{uni0474}{0474}%
+        \pdfglyphtounicode{uni0475}{0475}%
+}{}
+
+% Keep T2AEXT active even after babel switches languages
+\AtBeginDocument{%
+	\fontencoding{T2AEXT}\selectfont
+	\@ifundefined{extrasbulgarian}{}{%
+		\g@addto@macro\extrasbulgarian{\fontencoding{T2AEXT}\selectfont}%
+	}%
+}
+
+\endinput

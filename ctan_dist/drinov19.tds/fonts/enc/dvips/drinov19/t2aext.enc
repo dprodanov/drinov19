@@ -1,0 +1,34 @@
+/T2AEXTEncoding [
+  /grave /acute /circumflex /tilde /dieresis /hungarumlaut /ring /caron
+  /breve /macron /dotaccent /cedilla /ogonek /.notdef /angleleft /angleright
+  /quotedblleft /quotedblright /cyrflex /dblgrave /cyrbreve /endash /emdash /.notdef
+  /.notdef /dotlessi /.notdef /ff /fi /fl /ffi /ffl
+  /.notdef /exclam /quotedbl /numbersign /dollar /percent /ampersand /quoteright
+  /parenleft /parenright /asterisk /plus /comma /hyphen /period /slash
+  /zero /one /two /three /four /five /six /seven
+  /eight /nine /colon /semicolon /less /equal /greater /question
+  /at /A /B /C /D /E /F /G
+  /H /I /J /K /L /M /N /O
+  /P /Q /R /S /T /U /V /W
+  /X /Y /Z /bracketleft /backslash /bracketright /asciicircum /underscore
+  /quoteleft /a /b /c /d /e /f /g
+  /h /i /j /k /l /m /n /o
+  /p /q /r /s /t /u /v /w
+  /x /y /z /braceleft /bar /braceright /asciitilde /hyphen
+  /uni0490 /uni046A /uni0402 /uni040B /.notdef /.notdef /.notdef /uni0409
+  /uni0407 /uni046C /.notdef /.notdef /.notdef /.notdef /.notdef /uni0405
+  /uni0472 /.notdef /uni040E /uni0474 /.notdef /.notdef /uni040F /.notdef
+  /.notdef /uni0404 /uni0462 /uni040A /uni0401 /afii61352 /currency /section
+  /uni0491 /uni046B /uni0452 /uni045B /.notdef /.notdef /.notdef /uni0459
+  /uni0457 /uni046D /.notdef /.notdef /.notdef /.notdef /.notdef /uni0455
+  /uni0473 /.notdef /uni045E /uni0475 /.notdef /.notdef /uni045F /.notdef
+  /.notdef /uni0454 /uni0463 /uni045A /uni0451 /quotedblbase /guillemotleft /guillemotright
+  /uni0410 /uni0411 /uni0412 /uni0413 /uni0414 /uni0415 /uni0416 /uni0417
+  /uni0418 /uni0419 /uni041A /uni041B /uni041C /uni041D /uni041E /uni041F
+  /uni0420 /uni0421 /uni0422 /uni0423 /uni0424 /uni0425 /uni0426 /uni0427
+  /uni0428 /uni0429 /uni042A /uni042B /uni042C /uni042D /uni042E /uni042F
+  /uni0430 /uni0431 /uni0432 /uni0433 /uni0434 /uni0435 /uni0436 /uni0437
+  /uni0438 /uni0439 /uni043A /uni043B /uni043C /uni043D /uni043E /uni043F
+  /uni0440 /uni0441 /uni0442 /uni0443 /uni0444 /uni0445 /uni0446 /uni0447
+  /uni0448 /uni0449 /uni044A /uni044B /uni044C /uni044D /uni044E /uni044F
+] def
