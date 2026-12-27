@@ -17,19 +17,14 @@ Michael Sharpe) to typeset pre-1945 Bulgarian texts in the Drinov orthography
 Automatic TFM-level ligatures convert `І + Ѫ -> Ѭ` and `і + ѫ -> ѭ` across Regular,
 Bold, Italic, BoldItalic, and Typewriter styles (suppressible via `і{}ѫ`).
 
-## Usage
+## Directory Layout
 
-`latex
-\documentclass{article}
-\usepackage[utf8]{inputenc}
-\usepackage[bulgarian,english]{babel}
-\usepackage{drinov19}
-\begin{document}
-Вѣра, снѣгъ, пѣсень, сѫдъ, сѫдiѫ, Ѳома, мѵро.
-\end{document}
-`
+- `doc/`: User documentation (`drinov19-doc.pdf` and `drinov19-doc.tex`)
+- `tex/`: LaTeX package and encoding/font definition files
+- `fonts/`: Type 1 fonts (`.pfb`, `.afm`), metrics (`.tfm`, `.vf`), `t2aext.enc`, `t2aext.map`
+- `source/`: FontForge/Python build scripts used to generate the fonts and metrics
 
-License
-LaTeX macro, encoding, and metric files: LaTeX Project Public License (LPPL) v1.3c or later.
+## License
 
-Bundled Type 1 fonts (drinov19-*.pfb, derived from Tempora LGC Unicode): SIL Open Font License (OFL) v1.1.
+- LaTeX macro, encoding, and metric files: LaTeX Project Public License (LPPL) v1.3c or later.
+- Bundled Type 1 fonts (`drinov19-*.pfb`, derived from Tempora LGC Unicode): SIL Open Font License (OFL) v1.1.
