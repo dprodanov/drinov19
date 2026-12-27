@@ -1,0 +1,53 @@
+Windows
+
+# 1. Create a local TDS root (if not already present) and extract drinov19.tds.zip
+$texmf = "$env:USERPROFILE\texmf"
+New-Item -ItemType Directory -Path $texmf -Force | Out-Null
+Expand-Archive -Path ".\drinov19.tds.zip" -DestinationPath $texmf -Force
+
+# 2. Register the local texmf root in MiKTeX (only needed once on a fresh PC)
+initexmf --register-root="$texmf"
+
+# 3. Refresh MiKTeX's filename database (FNDB)
+initexmf --update-fndb
+
+# 4. Enable the font map for pdfTeX/dvips and regenerate map files
+initexmf --edit-config-file updmap
+
+
+
+When Notepad opens updmap.cfg, add this line, save, and close:
+
+Plaintext
+Map t2aext.map
+
+Then finish updating the font map database:
+
+PowerShell
+initexmf --mkmaps
+
+
+Linux/MacOS
+
+
+Bash
+# 1. Extract drinov19.tds.zip into your personal TEXMFHOME
+TEXMFHOME=$(kpsewhich -var-value=TEXMFHOME)
+mkdir -p "$TEXMFHOME"
+unzip -o drinov19.tds.zip -d "$TEXMFHOME"
+
+# 2. Refresh the filename database
+mktexlsr "$TEXMFHOME"
+
+# 3. Enable t2aext.map for your user profile
+updmap-user --enable Map=t2aext.map
+
+Verify the Installation
+On either OS, confirm TeX can locate the style file, metrics, and Type 1 font, then compile a quick test:
+
+Bash
+kpsewhich drinov19.sty
+kpsewhich t2aext-m-n.tfm
+kpsewhich drinov19-m-n.pfb
+kpsewhich t2aext.map
+
